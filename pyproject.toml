@@ -1,2 +1,5 @@
 [tool.fastapi]
 entrypoint = "app.main:app"
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
