@@ -1,8 +1,24 @@
+# Virtual environment
 .venv/
+
+# IDE
 .idea/
+
+# Python
 __pycache__/
 *.py[cod]
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Test and lint caches
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
+htmlcov/
+
+# Uploaded files
+/storage/
