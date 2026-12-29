@@ -3,7 +3,9 @@ from app.schemas.import_task import (
     PrepareImportOptions,
     ImportTaskCreate,
     ImportTaskAccepted,
-    ImportTaskItem
+    ImportTaskItem,
+    ImportArtifactItem,
+    ImportTaskResult
 )
 from app.schemas.uploaded_file import UploadedFileResponse
 
@@ -13,5 +15,7 @@ __all__ = [
     'PrepareImportOptions',
     'ImportTaskCreate',
     'ImportTaskAccepted',
-    'ImportTaskItem'
+    'ImportTaskItem',
+    'ImportArtifactItem',
+    'ImportTaskResult'
 ]

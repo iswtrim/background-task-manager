@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies import get_pagination, PaginationParams
+from app.core.storage import UPLOADS_DIR
 from app.db.session import get_session
 from app.models import UploadedFile
 from app.schemas import UploadedFileResponse
@@ -18,8 +19,6 @@ router = APIRouter(prefix="/uploads", tags=["uploads"])
 
 CHUNK_SIZE = 1024 * 1024
 MAX_FILE_SIZE = 20 * 1024 * 1024
-
-STORAGE_DIR = Path(__file__).resolve().parents[2] / "storage" / "uploads"
 
 
 @router.get("/{file_id}", response_model=UploadedFileResponse)
@@ -87,10 +86,10 @@ async def upload_file(
                 detail="File is too large.",
             )
 
-        STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+        UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
         storage_key = f"{uuid4().hex}.csv"
-        destination = STORAGE_DIR / storage_key
+        destination = UPLOADS_DIR / storage_key
 
         hasher = hashlib.sha256()
         size = 0

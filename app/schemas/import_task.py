@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ColumnMapping(BaseModel):
@@ -39,11 +39,27 @@ class ImportTaskAccepted(BaseModel):
 
 
 class ImportTaskItem(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
     id: UUID
     uploaded_file_id: UUID
     status: str
     created_at: datetime
     total_rows: int
     processed_rows: int
+
+
+class ImportArtifactItem(BaseModel):
+    id: UUID
+    artifact_type: Literal["normalized_csv", "errors_csv"]
+    filename: str
+    size_bytes: int
+    created_at: datetime
+
+
+class ImportTaskResult(BaseModel):
+    task_id: UUID
+    status: str
+    total_rows: int
+    processed_rows: int
+    result_summary: dict[str, int] | None
+    error_message: str | None
+    artifacts: list[ImportArtifactItem] = Field(default_factory=list)
